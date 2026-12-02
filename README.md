@@ -27,7 +27,7 @@ Orphex Agent Office turns your Orphex advertising agents into **one team run by 
 You don't juggle 25 windows, and you don't need to know which agent to ask. Tell the chief what's
 on your mind. It hands the work to the right specialist, runs several at once when needed, and
 brings everything back as a single report. You can also watch the team live in a pixel office:
-every agent the chief assigns shows up as a character, walks to a desk and gets to work.
+the whole team sits at their desks, and whoever the chief hands work to gets busy.
 
 <p align="center">
   <img src="assets/office.png" alt="The Orphex team working in the pixel office" width="640" style="image-rendering: pixelated;">
@@ -40,7 +40,7 @@ every agent the chief assigns shows up as a character, walks to a desk and gets 
 - **Approval first:** Agents only read and propose. Nothing changes in any account until you approve it in the chat.
 - **Set up for your account:** `/orphex-setup` looks at your connected platforms and picks and enables the agents that fit.
 - **Orphex MCP included:** No separate connector to install. Sign in with your Orphex account on first use, and that's it.
-- **Pixel office:** `/office` lets you watch the team live in a [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) office.
+- **Pixel office:** `/office` seats your whole team in a [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) office and shows who's working, live.
 
 ## 🧠 How it works
 
@@ -125,8 +125,11 @@ No agent changes your accounts on its own:
 ```
 
 The chief starts a local [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) office and
-gives you its address. Every agent the chief assigns appears there as its own character: it reads
-while it searches and heads back to its desk when it's done. The office runs only on your computer.
+gives you its address. Every agent on your team has its own desk and look. When the chief hands an
+agent work, that agent gets busy at its desk (hover it to see the task) and rests again when it's
+done. The office shows only your team, not your other Claude sessions, and runs only on your
+computer. It uses [a Pixel Agents build](https://github.com/enessgunduz/pixel-agents/tree/roster)
+that adds this roster.
 
 ## 🌿 Branches
 
@@ -161,17 +164,15 @@ files (`.claude/agents/`) stay in your folder only.
 </details>
 
 <details>
-<summary><b>Why do agents show up in the office only while they work?</b></summary>
+<summary><b>Will I ever see two copies of the same agent?</b></summary>
 
-Pixel Agents draws live sessions only. An agent appears when the chief hands it work and leaves
-when it's done. If the chief asks the same agent again, it continues that agent instead of
-starting a second copy, so you never see two of the same agent. The office shows only the team's
-folder, not your other Claude sessions.
+No. Each agent is one character at its own desk. If the chief asks the same agent again, it
+continues that agent, and the same character gets back to work.
 </details>
 
 ## 🙏 Credits
 
-- Pixel office: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), characters by [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
+- Pixel office: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) (MIT), with a roster added in [our build](https://github.com/enessgunduz/pixel-agents/tree/roster); characters by [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
 - Agents and data: [Orphex](https://orphex.co)
 
 ## 📄 License

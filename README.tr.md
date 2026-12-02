@@ -26,8 +26,8 @@
 Orphex Agent Office, Orphex'teki reklam agent'larını **tek bir şefin yönettiği bir ekibe** dönüştürür.
 25 ayrı pencereyle uğraşmazsın, hangi agent'a ne soracağını da düşünmezsin. Şefe derdini yazarsın,
 şef işi doğru uzmana verir, gerekirse birkaç uzmanı aynı anda çalıştırır ve cevapları tek bir raporda
-toplar. İstersen ekibi piksel bir ofiste canlı izlersin: görevlendirilen her agent bir karakter olarak belirir,
-masasına geçer ve çalışmaya başlar.
+toplar. İstersen ekibi piksel bir ofiste canlı izlersin: bütün ekip masasında oturur, şefin iş verdiği agent
+çalışmaya başlar.
 
 <p align="center">
   <img src="assets/office.png" alt="Piksel ofiste çalışan Orphex ekibi" width="640" style="image-rendering: pixelated;">
@@ -40,7 +40,7 @@ masasına geçer ve çalışmaya başlar.
 - **Önce onay:** Agent'lar yalnızca okur ve önerir. Bir değişiklik, sen sohbette onaylamadan hiçbir hesapta uygulanmaz.
 - **Kendi hesabına göre kurulum:** `/orphex-setup` bağlı platformlarına bakar ve sana uygun agent'ları seçip açar.
 - **Orphex MCP dahil:** Ayrı bir connector kurman gerekmez. İlk kullanımda Orphex hesabınla giriş yaparsın, o kadar.
-- **Piksel ofis:** `/office` ile ekibi [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) ofisinde canlı izlersin.
+- **Piksel ofis:** `/office` bütün ekibini bir [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) ofisine oturtur, kimin çalıştığını canlı gösterir.
 
 ## 🧠 Nasıl çalışır
 
@@ -123,8 +123,10 @@ Hiçbir agent hesabında kendi başına değişiklik yapmaz:
 ```
 
 Şef yerel bir [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) ofisi açar ve sana adresini
-verir. Şefin görevlendirdiği her agent orada kendi karakteriyle görünür: okurken kitap karıştırır, iş
-bitince masasına döner. Ofis yalnızca senin bilgisayarında çalışır.
+verir. Ekipteki her agent'ın kendi masası ve görünümü vardır. Şef bir agent'a iş verince o agent
+masasında çalışmaya başlar (üzerine gelince işini görürsün), iş bitince yine dinlenir. Ofis yalnızca
+senin ekibini gösterir, diğer Claude oturumlarını göstermez ve yalnızca senin bilgisayarında çalışır.
+Bu özelliği ekleyen [Pixel Agents sürümünü](https://github.com/enessgunduz/pixel-agents/tree/roster) kullanır.
 
 ## 🌿 Branch'ler
 
@@ -158,17 +160,15 @@ Agent'lar verilerini doğrudan Orphex MCP'den, senin Orphex girişinle okur. Eki
 </details>
 
 <details>
-<summary><b>Agent'lar ofiste neden sadece çalışırken görünüyor?</b></summary>
+<summary><b>Aynı agent'tan iki tane görür müyüm?</b></summary>
 
-Pixel Agents yalnızca canlı oturumları çizer. Bir agent, şef ona iş verdiğinde belirir ve iş
-bitince ayrılır. Şef aynı agent'a yeniden iş verirse ikinci bir kopya açmaz, aynı agent'ı devam
-ettirir; böylece aynı agent'tan iki karakter görmezsin. Ofis yalnızca ekip klasörünü gösterir,
-diğer Claude oturumlarını göstermez.
+Hayır. Her agent, kendi masasında tek bir karakterdir. Şef aynı agent'a yeniden iş verirse onu
+devam ettirir ve aynı karakter yeniden çalışmaya başlar.
 </details>
 
 ## 🙏 Teşekkürler
 
-- Piksel ofis: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), karakterler [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
+- Piksel ofis: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) (MIT), ekip özelliği [bizim sürümümüzde](https://github.com/enessgunduz/pixel-agents/tree/roster) eklendi; karakterler [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
 - Agent'lar ve veri: [Orphex](https://orphex.co)
 
 ## 📄 Lisans

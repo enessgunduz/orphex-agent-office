@@ -1,6 +1,6 @@
 {
   "name": "orphex-team",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Run your Orphex agent team through one chief: set it up with /orphex-setup, talk to the chief, it hands work to the right agent.",
   "license": "Apache-2.0"
 }

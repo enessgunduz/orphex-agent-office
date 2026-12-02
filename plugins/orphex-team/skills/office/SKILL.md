@@ -18,7 +18,8 @@ started in, and only one server runs per machine.
    - Different folder → tell the user an office from another folder is running and you are
      restarting it here, then `kill <pid>`.
 3. Start it from the current folder in the background (Bash with run_in_background):
-   `npx -y pixel-agents@1.6.0 --host 127.0.0.1 --port 3100 --no-terminal`
+   `npx -y --package=https://github.com/enessgunduz/pixel-agents/releases/download/v1.6.0-roster.1/pixel-agents-1.6.0-roster.1.tgz pixel-agents --host 127.0.0.1 --port 3100 --no-terminal`
+   (a Pixel Agents build that seats every `.claude/agents` sub-agent at its own desk)
    Wait until the output prints the office URL (it contains a token).
-4. Give the user the URL and tell them: the chief sits at a desk, and every agent it delegates
-   to appears as its own character while it works. The office closes when this session ends.
+4. Give the user the URL and tell them: every agent of the team sits at its own desk, and the
+   one the chief hands work to starts working there. The office closes when this session ends.
