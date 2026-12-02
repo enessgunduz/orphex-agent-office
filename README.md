@@ -6,156 +6,165 @@
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white&style=flat)](https://docs.anthropic.com/en/docs/claude-code)
 [![Orphex MCP](https://img.shields.io/badge/Orphex-MCP-0183ff?style=flat)](https://orphex.co)
-[![agents](https://img.shields.io/badge/agent-25%2B-ffd666?style=flat)](#-ekip)
+[![agents](https://img.shields.io/badge/agents-25%2B-ffd666?style=flat)](#-the-team)
 [![license](https://img.shields.io/badge/license-Apache--2.0-0183ff?style=flat)](LICENSE)
 
 </div>
 
 <div align="center">
-<a href="https://orphex.co">🌐 Orphex</a> • <a href="https://mcp.orphex.co/skills/docs">📖 MCP dokümanı</a> • <a href="#-hızlı-başlangıç">🚀 Hızlı başlangıç</a> • <a href="#-branchler">🌿 Branch'ler</a> • <a href="https://github.com/pixel-agents-hq/pixel-agents">👾 Pixel Agents</a>
+
+**English** · [Türkçe](README.tr.md)
+
+</div>
+
+<div align="center">
+<a href="https://orphex.co">🌐 Orphex</a> • <a href="https://mcp.orphex.co/skills/docs">📖 MCP docs</a> • <a href="#-quick-start">🚀 Quick start</a> • <a href="#-branches">🌿 Branches</a> • <a href="https://github.com/pixel-agents-hq/pixel-agents">👾 Pixel Agents</a>
 </div>
 
 <br/>
 
-Orphex Agent Office, Orphex'teki reklam agent'larını **tek bir şefin yönettiği bir ekibe** dönüştürür.
-25 ayrı pencereyle uğraşmazsın, hangi agent'a ne soracağını da düşünmezsin. Şefe derdini yazarsın,
-şef işi doğru uzmana verir, gerekirse birkaç uzmanı aynı anda çalıştırır ve cevapları tek bir raporda
-toplar. İstersen ekibi piksel bir ofiste canlı izlersin: görevlendirilen her agent bir karakter olarak belirir,
-masasına geçer ve çalışmaya başlar.
+Orphex Agent Office turns your Orphex advertising agents into **one team run by a single chief**.
+You don't juggle 25 windows, and you don't need to know which agent to ask. Tell the chief what's
+on your mind. It hands the work to the right specialist, runs several at once when needed, and
+brings everything back as a single report. You can also watch the team live in a pixel office:
+every agent the chief assigns shows up as a character, walks to a desk and gets to work.
 
 <p align="center">
-  <img src="assets/office.png" alt="Piksel ofiste çalışan Orphex ekibi" width="640" style="image-rendering: pixelated;">
+  <img src="assets/office.png" alt="The Orphex team working in the pixel office" width="640" style="image-rendering: pixelated;">
 </p>
 
-## ✨ Özellikler
+## ✨ Features
 
-- **Tek şef, tek pencere:** Yalnızca şefle konuşursun. O, isteğine en uygun Orphex agent'ını seçer.
-- **Paralel uzmanlar:** "Genel durum ne?" gibi geniş sorularda anomali, bütçe ve kreatif uzmanları aynı anda çalışır.
-- **Önce onay:** Agent'lar yalnızca okur ve önerir. Bir değişiklik, sen sohbette onaylamadan hiçbir hesapta uygulanmaz.
-- **Kendi hesabına göre kurulum:** `/orphex-kur` bağlı platformlarına bakar ve sana uygun agent'ları seçip açar.
-- **Orphex MCP dahil:** Ayrı bir connector kurman gerekmez. İlk kullanımda Orphex hesabınla giriş yaparsın, o kadar.
-- **Piksel ofis:** `/ofis` ile ekibi [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) ofisinde canlı izlersin.
+- **One chief, one window:** You only talk to the chief. It picks the Orphex agent that fits your request.
+- **Specialists in parallel:** For broad questions like "how are we doing?", the anomaly, budget and creative specialists work at the same time.
+- **Approval first:** Agents only read and propose. Nothing changes in any account until you approve it in the chat.
+- **Set up for your account:** `/orphex-setup` looks at your connected platforms and picks and enables the agents that fit.
+- **Orphex MCP included:** No separate connector to install. Sign in with your Orphex account on first use, and that's it.
+- **Pixel office:** `/office` lets you watch the team live in a [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) office.
 
-## 🧠 Nasıl çalışır
+## 🧠 How it works
 
 ```mermaid
 flowchart LR
-    U([Sen]) -->|"Dün bir sorun var mıydı?"| S{{Şef}}
+    U([You]) -->|"Anything off yesterday?"| S{{Chief}}
     S --> A[Anomaly]
     S --> M[Meta Budget]
     S --> C[Creative Performance]
-    A & M & C -->|Orphex MCP| O[(Reklam hesapların)]
+    A & M & C -->|Orphex MCP| O[(Your ad accounts)]
     A & M & C --> S
-    S -->|tek rapor + onay bekleyen öneriler| U
+    S -->|one report + proposals awaiting approval| U
 ```
 
-Her Orphex agent'ı bir Claude Code **sub-agent**'ıdır. Agent'ın görevini, yetkilerini ve sınırlarını
-Orphex belirler. Şef yalnızca işi doğru agent'a yönlendirir ve sonuçları birleştirir.
+Every Orphex agent is a Claude Code **sub-agent**. Orphex defines each agent's mission, permissions
+and limits. The chief only routes the work to the right agent and merges the results.
 
-## 📋 Gereksinimler
+## 📋 Requirements
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI ya da Claude masaüstü uygulamasının Code sekmesi)
-- Bir [Orphex](https://orphex.co) hesabı ve ona bağlı en az bir reklam platformu
-- Piksel ofis için Node.js 20 veya üstü (isteğe bağlı)
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (the CLI or the Code tab of the Claude desktop app)
+- An [Orphex](https://orphex.co) account with at least one ad platform connected
+- Node.js 20 or later for the pixel office (optional)
 
-## 🚀 Hızlı başlangıç
+## 🚀 Quick start
 
-**1. Plugin'i kur**
+**1. Install the plugin**
 
 ```bash
 claude plugin marketplace add enessgunduz/orphex-agent-office
 claude plugin install orphex-team@orphex-agent-office
 ```
 
-**2. Ekibine bir ev aç**
+**2. Give your team a home**
 
 ```bash
-mkdir orphex-ekip && cd orphex-ekip && claude
+mkdir orphex-team && cd orphex-team && claude
 ```
 
-**3. Ekibi kur:** `/orphex-kur` yaz. İlk Orphex çağrısında tarayıcıda Orphex girişi açılır. Kurulum
-workspace'ini seçer, agent'ları önerir ve senin onayınla açar.
+**3. Set up the team:** type `/orphex-setup`. The first Orphex call opens an Orphex sign-in in your
+browser. Setup picks your workspace, suggests agents and enables them once you approve.
 
-**4. Şefle tanış:** `claude` ile yeni bir oturum aç. Artık karşında şef var.
+**4. Meet the chief:** start a new session with `claude`. You're now talking to the chief.
 
-## 💬 Şefe ne sorabilirsin
+## 💬 What to ask the chief
 
-| Sen yazarsın | Şef kime verir |
+| You type | The chief hands it to |
 |---|---|
-| "Dün site ve reklamlarda normal dışı bir şey var mıydı?" | Anomaly |
-| "Meta bütçem planın altında mı?" | Meta Budget, Budget Pacing |
-| "Hangi reklamlar yoruldu?" | Creative Performance |
-| "Dönüşümler neden sıfıra düştü?" | Incident Triage → Tracking |
-| "Bu haftanın harcama değerlendirmesini yap." | Weekly Spend Review |
-| "İsraf eden arama terimleri neler?" | Search Term Negatives |
+| "Was anything unusual on the site or in the ads yesterday?" | Anomaly |
+| "Is Meta spending below plan?" | Meta Budget, Budget Pacing |
+| "Which ads are fatigued?" | Creative Performance |
+| "Why did conversions drop to zero?" | Incident Triage → Tracking |
+| "Run this week's spend review." | Weekly Spend Review |
+| "Which search terms are wasting money?" | Search Term Negatives |
 
-## 👥 Ekip
+The chief answers in your language, so you can ask in Turkish too.
 
-Ekibin, Orphex hesabında açık olan agent'lardan oluşur. `/orphex-kur` bağlı platformlarına bakar ve
-kotan elverdiği kadar uygun agent seçer. Bazı örnekler:
+## 👥 The team
 
-- **Koordinatörler:** Search Program, Creative and Audience Program, Incident Triage, Weekly Spend Review
+Your team is made of the agents enabled in your Orphex account. `/orphex-setup` looks at your
+connected platforms and picks as many fitting agents as your quota allows. Some examples:
+
+- **Coordinators:** Search Program, Creative and Audience Program, Incident Triage, Weekly Spend Review
 - **Google Ads:** Budget and Return, Bid Target, Keywords, Negatives, Search Structure, Brand Search, Ad Assets
 - **Meta:** Meta Budget, Meta Structure
-- **Diğer kanallar:** Retargeting (Criteo), Social (LinkedIn, Reddit, Pinterest…), Markets, Placements
-- **Ölçüm:** Measurement Health, Tracking Root Cause, Anomaly, Unattended Change, Change Review
+- **Other channels:** Retargeting (Criteo), Social (LinkedIn, Reddit, Pinterest…), Markets, Placements
+- **Measurement:** Measurement Health, Tracking Root Cause, Anomaly, Unattended Change, Change Review
 
-Agent listen değişince `/orphex-kur` komutunu yeniden çalıştırman yeterli.
+When your list of agents changes, just run `/orphex-setup` again.
 
-## 🔒 Onay akışı
+## 🔒 Approval flow
 
-Hiçbir agent hesabında kendi başına değişiklik yapmaz:
+No agent changes your accounts on its own:
 
-1. Agent bir değişiklik önerir, örneğin bir kampanyanın bütçesini %15 artırmayı.
-2. Şef önizlemeyi sana gösterir: ne değişecek, eski ve yeni değer ne.
-3. Sen sohbette açıkça onaylarsan uygulanır. Onaylamazsan hiçbir şey olmaz.
+1. An agent proposes a change, for example raising a campaign's budget by 15%.
+2. The chief shows you the preview: what changes, and the old and new values.
+3. It's applied only if you clearly approve in the chat. Otherwise nothing happens.
 
-## 👾 Piksel ofis
+## 👾 Pixel office
 
 ```
-/ofis
+/office
 ```
 
-Şef yerel bir [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) ofisi açar ve sana adresini
-verir. Şefin görevlendirdiği her agent orada kendi karakteriyle görünür: okurken kitap karıştırır, iş
-bitince masasına döner. Ofis yalnızca senin bilgisayarında çalışır.
+The chief starts a local [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents) office and
+gives you its address. Every agent the chief assigns appears there as its own character: it reads
+while it searches and heads back to its desk when it's done. The office runs only on your computer.
 
-## 🌿 Branch'ler
+## 🌿 Branches
 
-Her yapay zekâ istemcisinin kendi branch'i var. Her branch, o istemcinin Orphex bağlantı bilgilerini taşır.
+Each AI client has its own branch, carrying that client's Orphex connection settings.
 
-| Branch | İstemci | Durum |
+| Branch | Client | Status |
 |---|---|---|
-| [`claude`](../../tree/claude) | Claude Code | ✅ hazır |
-| `chatgpt` | ChatGPT / Codex | 🛠️ sırada |
+| [`claude`](../../tree/claude) | Claude Code | ✅ ready |
+| `chatgpt` | ChatGPT / Codex | 🛠️ next |
 
-## ❓ SSS
+## ❓ FAQ
 
 <details>
-<summary><b>Agent'larım bir şey bozabilir mi?</b></summary>
+<summary><b>Can my agents break something?</b></summary>
 
-Hayır. Agent'lar yalnızca okur ve önerir. Bir değişiklik, sen onaylamadan uygulanmaz. Her agent'ın
-yapabileceği işlemlerin üst sınırını da Orphex belirler.
+No. Agents only read and propose. A change is applied only after you approve it, and Orphex sets an
+upper limit on what each agent is allowed to do.
 </details>
 
 <details>
-<summary><b>Kaç agent açabilirim?</b></summary>
+<summary><b>How many agents can I enable?</b></summary>
 
-Orphex hesabının agent kotası kadar. `/orphex-kur` kotayı aşmaz ve dışarıda kalan agent'ları gerekçesiyle söyler.
+As many as your Orphex account's agent quota allows. `/orphex-setup` stays within the quota and tells
+you which agents were left out, and why.
 </details>
 
 <details>
-<summary><b>Verilerim nereye gidiyor?</b></summary>
+<summary><b>Where does my data go?</b></summary>
 
-Agent'lar verilerini doğrudan Orphex MCP'den, senin Orphex girişinle okur. Ekibe özel dosyalar
-(`.claude/agents/`) yalnızca senin klasöründe durur.
+Agents read your data straight from the Orphex MCP, using your own Orphex sign-in. The team's own
+files (`.claude/agents/`) stay in your folder only.
 </details>
 
-## 🙏 Teşekkürler
+## 🙏 Credits
 
-- Piksel ofis: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), karakterler [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
-- Agent'lar ve veri: [Orphex](https://orphex.co)
+- Pixel office: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), characters by [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)
+- Agents and data: [Orphex](https://orphex.co)
 
-## 📄 Lisans
+## 📄 License
 
 [Apache-2.0](LICENSE)

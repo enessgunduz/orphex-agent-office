@@ -1,9 +1,9 @@
 ---
-name: ofis
-description: Orphex ekibini piksel ofiste canlı izlemek için Pixel Agents'ı açar. "ofisi aç", "ofis" denince kullan.
+name: office
+description: Opens the Pixel Agents office to watch the Orphex team work live. Use for "open the office", "office", "ofisi aç".
 ---
 
-# Piksel ofisi aç
+# Open the pixel office
 
 1. Check whether it is already running: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3100`.
    200 → skip to step 3.

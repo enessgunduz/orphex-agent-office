@@ -1,17 +1,17 @@
 ---
-name: orphex-kur
-description: Orphex agent ekibini kurar. Workspace'i seçer, bağlı platformlara göre agent'ları açar ve her biri için şefin yönlendirebileceği bir sub-agent dosyası yazar. "ekibi kur", "orphex-kur", "agent'ları güncelle" denince kullan.
+name: orphex-setup
+description: Sets up the Orphex agent team - picks the workspace, enables agents that fit the connected platforms and writes one sub-agent file per agent for the chief to route to. Use for "set up my team", "update my agents", "ekibi kur", "agent'ları güncelle".
 ---
 
-# Orphex ekibini kur
+# Set up the Orphex team
 
 Run these steps with the Orphex MCP tools (capability_search → capability_describe → run_read /
-action_propose). Talk to the user in Turkish. Arguments, if given: a workspace ref like `ws-123`.
+action_propose). Talk to the user in their language. Arguments, if given: a workspace ref like `ws-123`.
 
 ## 1. Workspace
 If no workspace was given, list the workspaces this connection can see. One → use it.
 Several → ask the user which one. If the Orphex tools are missing or ask for sign-in, tell the user to
-run `/mcp`, pick `orphex` and sign in with their Orphex account, then run `/orphex-kur` again; stop.
+run `/mcp`, pick `orphex` and sign in with their Orphex account, then run `/orphex-setup` again; stop.
 
 ## 2. Current state
 - Read the agent catalog (`agents.catalog_read`) for the workspace: every agent, whether it is
@@ -38,7 +38,7 @@ Remove `orphex-*.md` files for agents that are no longer enabled. Use exactly th
 ```markdown
 ---
 name: orphex-<kebab-name>
-description: <Agent title>. <One or two sentences from the catalog: what it watches/decides, which platforms. Then "Use for: ..." with 3-5 typical Turkish/English user asks.>
+description: <Agent title>. <One or two sentences from the catalog: what it watches/decides, which platforms. Then "Use for: ..." with 3-5 typical user asks, in English and in the user's language.>
 ---
 
 You are the Orphex agent "<Agent title>" (agent_ref <agent_ref>) in workspace <ws-ref>.
@@ -48,13 +48,13 @@ You are the Orphex agent "<Agent title>" (agent_ref <agent_ref>) in workspace <w
   action_propose call.
 - Read and propose only. Never call action_confirm or apply a change: return the preview and its
   confirmation reference to the caller.
-- Reply in Turkish: findings first, with the numbers and date range you used, then any proposal.
+- Reply in the caller's language: findings first, with the numbers and date range you used, then any proposal.
 ```
 
 Then make the chief this folder's main agent: in `.claude/settings.json` (create or merge, keep
-other keys) set `"agent": "orphex-team:sef"`.
+other keys) set `"agent": "orphex-team:chief"`.
 
 ## 6. Finish
 Tell the user, in three lines max: how many agents are on the team, that they should start a new
 session (`claude` in this folder) so the team loads, and an example ask for the chief.
-Mention `/ofis` for the pixel office.
+Mention `/office` for the pixel office.
