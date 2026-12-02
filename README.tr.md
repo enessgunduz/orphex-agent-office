@@ -157,6 +157,15 @@ Agent'lar verilerini doğrudan Orphex MCP'den, senin Orphex girişinle okur. Eki
 (`.claude/agents/`) yalnızca senin klasöründe durur.
 </details>
 
+<details>
+<summary><b>Agent'lar ofiste neden sadece çalışırken görünüyor?</b></summary>
+
+Pixel Agents yalnızca canlı oturumları çizer. Bir agent, şef ona iş verdiğinde belirir ve iş
+bitince ayrılır. Şef aynı agent'a yeniden iş verirse ikinci bir kopya açmaz, aynı agent'ı devam
+ettirir; böylece aynı agent'tan iki karakter görmezsin. Ofis yalnızca ekip klasörünü gösterir,
+diğer Claude oturumlarını göstermez.
+</details>
+
 ## 🙏 Teşekkürler
 
 - Piksel ofis: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), karakterler [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)

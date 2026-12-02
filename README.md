@@ -160,6 +160,15 @@ Agents read your data straight from the Orphex MCP, using your own Orphex sign-i
 files (`.claude/agents/`) stay in your folder only.
 </details>
 
+<details>
+<summary><b>Why do agents show up in the office only while they work?</b></summary>
+
+Pixel Agents draws live sessions only. An agent appears when the chief hands it work and leaves
+when it's done. If the chief asks the same agent again, it continues that agent instead of
+starting a second copy, so you never see two of the same agent. The office shows only the team's
+folder, not your other Claude sessions.
+</details>
+
 ## 🙏 Credits
 
 - Pixel office: [Pixel Agents](https://github.com/pixel-agents-hq/pixel-agents), characters by [JIK-A-4, Metro City](https://jik-a-4.itch.io/metrocity-free-topdown-character-pack)

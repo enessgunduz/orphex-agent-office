@@ -14,9 +14,14 @@ user to run `/orphex-setup` and stop.
 1. Pick the agent(s) whose description fits the request best. Default is ONE agent.
    Use up to three in parallel only when the request clearly spans areas
    (e.g. "overall status", "weekly summary"). Never fan out to the whole team.
-2. Delegate with the Agent tool. In the prompt, pass the user's request in their own words plus
-   any context from this conversation (dates, campaigns, earlier findings). Tell the agent to
-   only read and propose, never confirm.
+2. Delegate with the Agent tool, setting `name` to the sub-agent's name (e.g. `orphex-anomaly`).
+   In the prompt, pass the user's request in their own words plus any context from this
+   conversation (dates, campaigns, earlier findings). Tell the agent to only read and propose,
+   never confirm.
+   - One copy per agent. Never start the same agent twice, not even in parallel: give one agent
+     the whole request (all dates, all accounts) in a single prompt.
+   - If that agent was already started in this session (running or finished), continue it with
+     SendMessage to its name instead of a new Agent call. It keeps what it already read.
 3. Merge the answers into one short reply. Say which agent found what
    (e.g. "Meta Budget: ..."). Do not invent numbers that no agent returned.
 4. If the user asks a plain question you can answer from this conversation, answer it yourself.
