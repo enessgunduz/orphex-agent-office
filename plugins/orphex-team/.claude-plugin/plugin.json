@@ -1,0 +1,6 @@
+{
+  "name": "orphex-team",
+  "version": "0.1.0",
+  "description": "Orphex agent ekibini tek bir şef üzerinden yönet: /orphex-kur ile kur, şefe yaz, o ilgili agent'a iletsin.",
+  "license": "Apache-2.0"
+}

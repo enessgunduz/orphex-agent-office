@@ -1,0 +1,6 @@
+{
+  "name": "orphex-agent-office",
+  "owner": {"name": "enessgunduz"},
+  "plugins": [{"name": "orphex-team", "source": "./plugins/orphex-team",
+               "description": "Orphex agent ekibi: şef + /orphex-kur + /ofis, Orphex MCP dahil."}]
+}
